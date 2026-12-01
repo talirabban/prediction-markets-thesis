@@ -4,6 +4,8 @@ Quantitative analysis of Polymarket event contracts using probability calibratio
 
 This project was developed as my master's thesis in Applied Mathematics at Columbia University. It studies whether systematic pricing errors in binary prediction-market contracts can be identified and translated into a simple trading signal.
 
+📄 **[Read the full thesis (PDF)](Rabban_Prediction_Markets_Thesis.pdf)**
+
 ## Research Questions
 
 1. Are prediction-market prices well calibrated as implied probabilities?
