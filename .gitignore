@@ -15,6 +15,7 @@ results/tables/*
 # Local scratch notebooks and old README
 *.html
 notebooks/idea.ipynb
+notebooks/Test.ipynb
 notebooks/01_snapshot_sanity_checks.ipynb
 READMEOLD.md
 
