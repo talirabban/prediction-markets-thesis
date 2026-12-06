@@ -49,7 +49,7 @@ where:
 - $p_t$ is the YES-token price observed at snapshot time $t$;
 - $\epsilon_t$ is the realized pricing error.
 
-The models estimate the conditional expected residual using only information available at the time of each snapshot:
+The models estimate the conditional expected residual using information from the time of each snapshot, with one exception (`log_volume` uses lifetime volume; see Limitations):
 
 $$
 \hat{\epsilon}_t \approx \mathbb{E}[\epsilon_t \mid X_t]
@@ -210,5 +210,6 @@ The API data is not stored in the repository because it is large and re-fetchabl
 - Price history was collected with one full-history request per market and limited to contracts resolved in the last 25 days, based on an assumed ~30-day CLOB retention limit. Later testing showed older markets can return data when requested in smaller time windows, so this limit was partly a collection-method issue. The data was not re-collected.
 - The backtest uses flat \$1 stakes and does not model liquidity constraints, market impact, or execution slippage directly.
 - Transaction costs are evaluated through simplified sensitivity analysis rather than order-level execution modeling.
+- The `log_volume` feature is `log(1 + volumeNum)`, where `volumeNum` is the market's total lifetime trading volume in dollars from the Gamma API, recorded after the market closed. Every snapshot of a market therefore shares the same value, including snapshots taken 72 hours before close, when less volume had actually traded. This introduces look-ahead bias, so the out-of-sample results may be optimistic. `log_volume` is the second most important Random Forest feature. A cleaner version would use volume accumulated up to each snapshot time.
 - Market-category labels are heuristic.
 - The analysis uses a single chronological train-test split. Re-collecting price history with windowed requests would allow a longer sample and walk-forward evaluation across multiple market regimes.
